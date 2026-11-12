@@ -2,7 +2,7 @@
 
 Source for [huangchengchou.com](https://huangchengchou.com), a static site with no build step or dependencies.
 
-Covers research themes, a full academic CV, selected publications, experience, and awards for speech emotion recognition, speech LLMs, and subjective evaluation work at USC SAIL.
+Covers research themes, a full academic CV, selected publications, experience, and awards for Huang-Cheng Chou, a Postdoctoral Researcher at National Taiwan University's AI Center of Research Excellence (NTU AI-CoRE), with prior research at USC SAIL.
 
 ## Local preview
 
@@ -24,6 +24,10 @@ Then visit http://localhost:8080
 | `styles.css` | Layout and visual system |
 | `main.js` | Waveform hero animation and scroll reveals |
 | `CNAME` | Custom domain mapping for GitHub Pages |
+
+## Updating the CV PDF
+
+Keep `index.html` and `cv.html` consistent when updating appointments, publication statuses, or dated Scholar metrics. Open the updated `cv.html` in Chrome, wait for its fonts to load, and print to PDF using the site's Letter print layout, with browser headers and footers disabled. Check every page for clipping and awkward page breaks, then save the same PDF to both `assets/Huang-Cheng_Chou_CV.pdf` and the legacy `assets/resume.pdf` download path.
 
 ## Deployment
 

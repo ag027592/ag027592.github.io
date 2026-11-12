@@ -1063,6 +1063,7 @@ a.cv-print {
   .noise,
   .site-header,
   .cv-print,
+  .cv-print-separator,
   .cv-toc,
   .site-footer,
   .hero-scroll {
@@ -1171,6 +1172,10 @@ a.cv-print {
   .pub-title a {
     color: #111 !important;
     text-decoration: none;
+  }
+
+  .cv-job-org a {
+    color: #0a4a7a;
   }
 
   .cv-job,

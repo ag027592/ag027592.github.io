@@ -84,7 +84,8 @@
           if (e.isIntersecting) e.target.classList.add("visible");
         });
       },
-      { threshold: 0.1 }
+      // Reveal even long sections that cannot fit 10% of their height on screen.
+      { threshold: 0 }
     );
     items.forEach((el) => io.observe(el));
   } else {
