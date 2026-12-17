@@ -2,7 +2,7 @@
 
 Source for [huangchengchou.com](https://huangchengchou.com), a static site with no build step or dependencies.
 
-Covers research themes, a full academic CV, selected publications, experience, and awards for Huang-Cheng Chou, a Postdoctoral Researcher at National Taiwan University's AI Center of Research Excellence (NTU AI-CoRE), with prior research at USC SAIL.
+Covers selected work with playable demos, impact, a full academic CV, selected publications, experience, and awards for Huang-Cheng Chou, a Postdoctoral Researcher at National Taiwan University's AI Center of Research Excellence (NTU AI-CoRE), with prior research at USC SAIL.
 
 ## Local preview
 
@@ -18,7 +18,7 @@ Then visit http://localhost:8080
 
 | File | Role |
 |------|------|
-| `index.html` | Home: research themes, selected publications, compact experience |
+| `index.html` | Home: selected work with demos, impact, direction, publications, experience, recognition |
 | `cv.html` | Full academic CV (appointments, awards, service, complete publication list) |
 | `assets/Huang-Cheng_Chou_CV.pdf` | Printable CV for sharing with recruiters; generated from `cv.html` |
 | `styles.css` | Layout and visual system |
