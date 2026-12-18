@@ -20,14 +20,14 @@ Then visit http://localhost:8080
 |------|------|
 | `index.html` | Home: selected work with demos, impact, direction, publications, experience, recognition |
 | `cv.html` | Full academic CV (appointments, awards, service, complete publication list) |
-| `assets/Huang-Cheng_Chou_CV.pdf` | Printable CV for sharing with recruiters; generated from `cv.html` |
+| `assets/Huang-Cheng_Chou_CV.pdf` | Two-page résumé for recruiters, compiled from LaTeX in Overleaf (also served at the legacy `assets/resume.pdf`) |
 | `styles.css` | Layout and visual system |
 | `main.js` | Waveform hero animation and scroll reveals |
 | `CNAME` | Custom domain mapping for GitHub Pages |
 
-## Updating the CV PDF
+## Updating the résumé PDF
 
-Keep `index.html` and `cv.html` consistent when updating appointments, publication statuses, or dated Scholar metrics. Open the updated `cv.html` in Chrome, wait for its fonts to load, and print to PDF using the site's Letter print layout, with browser headers and footers disabled. Check every page for clipping and awkward page breaks, then save the same PDF to both `assets/Huang-Cheng_Chou_CV.pdf` and the legacy `assets/resume.pdf` download path.
+Keep `index.html` and `cv.html` consistent when updating appointments, publication statuses, or dated Scholar metrics. The PDF is a two-page résumé maintained in Overleaf, separate from `cv.html`. After editing it, download the compiled PDF and save the same file to both `assets/Huang-Cheng_Chou_CV.pdf` and the legacy `assets/resume.pdf` download path. When the résumé changes, check `index.html` and `cv.html` for facts that need the same update. To print the full web CV instead, use the **Print / Save as PDF** button on `cv.html`.
 
 ## Deployment
 

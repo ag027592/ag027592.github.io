@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Huang-Cheng Chou | Emotion-aware speech AI</title>
-  <meta name="description" content="Huang-Cheng Chou builds voice AI that understands emotion and tone of voice. Previously Amazon Alexa and USC SAIL; now at National Taiwan University. EB-2 NIW (I-140) approved." />
+  <title>Huang-Cheng Chou | Speech &amp; Audio AI</title>
+  <meta name="description" content="Huang-Cheng Chou builds speech models for voice assistants and edge devices that understand emotion and tone of voice. Previously Amazon Alexa and USC SAIL; now at National Taiwan University. EB-2 NIW (I-140) approved." />
   <meta name="author" content="Huang-Cheng Chou" />
   <link rel="canonical" href="https://huangchengchou.com/" />
   <meta property="og:title" content="Huang-Cheng Chou" />
@@ -42,7 +42,7 @@
       <div class="hero-veil" aria-hidden="true"></div>
       <div class="hero-layout">
         <div class="hero-content">
-          <p class="eyebrow">Speech AI · Emotion-aware voice assistants</p>
+          <p class="eyebrow">Speech &amp; Audio AI · Emotion-aware voice assistants</p>
           <h1 class="brand">Huang-Cheng Chou</h1>
           <p class="brand-zh" lang="zh-Hant">周惶振</p>
           <p class="lede">
@@ -61,7 +61,7 @@
             <span aria-hidden="true">·</span>
             <a href="cv.html">CV</a>
             <span aria-hidden="true">·</span>
-            <a href="assets/Huang-Cheng_Chou_CV.pdf" download="Huang-Cheng_Chou_CV.pdf">PDF</a>
+            <a href="assets/Huang-Cheng_Chou_CV.pdf" download="Huang-Cheng_Chou_CV.pdf">Résumé (PDF)</a>
             <span aria-hidden="true">·</span>
             <a href="https://scholar.google.com/citations?user=_d7pcs4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
             <span aria-hidden="true">·</span>
@@ -99,13 +99,13 @@
             <h3>Hearing how something is said</h3>
             <dl class="pwrd">
               <div><dt>Problem</dt><dd>Voice assistants transcribe words but miss frustration, urgency, or sarcasm. Emotion models are also hard to compare: we found that about 81% of papers report results that cannot be reproduced.</dd></div>
-              <div><dt>What I did</dt><dd>As an Applied Scientist Intern at Amazon Alexa, I built a single shared-layer model that does speech recognition and multi-label emotion recognition together. I co-led <a href="https://emosuperb.github.io/" target="_blank" rel="noopener">EMO-SUPERB</a>, an open benchmark with leakage-free splits for 6 datasets, 15 speech foundation models, and a public leaderboard.</dd></div>
-              <div><dt>Result</dt><dd>At Alexa: about 20% lower system complexity than separate ASR and emotion stacks, and word error rate on emotional speech reduced by 8.85 percentage points. EMO-SUPERB has <a href="https://github.com/ag027592/EMO-SUPERB" target="_blank" rel="noopener">52 GitHub stars</a> and was published at IEEE SLT 2024.</dd></div>
+              <div><dt>What I did</dt><dd>As an Applied Scientist Intern at Amazon Alexa, I built a single shared-layer model that does speech recognition and multi-label emotion recognition together. I co-led <a href="https://emosuperb.github.io/" target="_blank" rel="noopener">EMO-SUPERB</a>, an open benchmark of 15 self-supervised speech models on 6 datasets, with standardized splits that limit leakage and a public leaderboard.</dd></div>
+              <div><dt>Result</dt><dd>At Alexa: sharing layers cut computation by 20% compared with two separate models, and a two-stage fine-tuning schedule reduced word error rate on emotional speech by 8.85 percentage points. EMO-SUPERB has <a href="https://github.com/ag027592/EMO-SUPERB" target="_blank" rel="noopener">52 GitHub stars</a> and was published at IEEE SLT 2024.</dd></div>
             </dl>
           </div>
           <div class="demo">
             <p class="demo-title">Listen: one sentence, two requested emotions</p>
-            <p class="demo-note">An instruction-guided TTS system was asked to sound <em>upset</em>, then <em>outraged</em>. Can you hear the difference? Our ICASSP 2026 listening study found that this kind of fine-grained control is still a major challenge for TTS.</p>
+            <p class="demo-note">An instruction-guided TTS system was asked to sound <em>upset</em>, then <em>outraged</em>. Can you hear the difference? I led the human evaluation for our ICASSP 2026 study: 60,000+ listener ratings across five TTS systems showed that fine-grained control is still a major challenge.</p>
             <div class="demo-pair">
               <figure><figcaption>Asked for “upset”</figcaption><audio controls preload="none" src="https://huangchengchou.com/Do-You-Hear-What-I-Mean/static/audio/graded_emotion/Task2_Graded_Emotion_T1_Customer_Parler-TTS-large-v1_S1_upset.wav"></audio></figure>
               <figure><figcaption>Asked for “outraged”</figcaption><audio controls preload="none" src="https://huangchengchou.com/Do-You-Hear-What-I-Mean/static/audio/graded_emotion/Task2_Graded_Emotion_T1_Customer_Parler-TTS-large-v1_S1_outraged.wav"></audio></figure>
@@ -120,8 +120,8 @@
             <h3>TaigiSpeech: voice commands in Taiwanese</h3>
             <dl class="pwrd">
               <div><dt>Problem</dt><dd>Many older adults in Taiwan speak Taiwanese (Taigi), but there is little real-world speech data for building assistants that understand it, even for emergencies such as a fall.</dd></div>
-              <div><dt>What I did</dt><dd>Co-authored the dataset and built the offline, privacy-preserving <a href="https://github.com/ag027592/TaigiSpeech" target="_blank" rel="noopener">recording app</a> and review tool for collecting real speech, mostly from older adults, in home scenarios.</dd></div>
-              <div><dt>Result</dt><dd>3,000+ utterances from 21 speakers across 8 eldercare and smart-home intents. <strong>28,000+ downloads</strong> on <a href="https://huggingface.co/datasets/TaigiSpeech/TaigiSpeech" target="_blank" rel="noopener">Hugging Face</a> (CC BY 4.0), and accepted as an INTERSPEECH 2026 long paper.</dd></div>
+              <div><dt>What I did</dt><dd>Co-authored the dataset and built the offline, privacy-preserving <a href="https://github.com/ag027592/TaigiSpeech" target="_blank" rel="noopener">recording app</a> and review tool for collecting real speech from older adults in home scenarios.</dd></div>
+              <div><dt>Result</dt><dd>3,000+ utterances from 21 older adults (ages 54–78) across 8 eldercare and smart-home intents. <strong>28,000+ downloads</strong> on <a href="https://huggingface.co/datasets/TaigiSpeech/TaigiSpeech" target="_blank" rel="noopener">Hugging Face</a>, released under CC BY 4.0, so commercial use is allowed, and accepted as an INTERSPEECH 2026 long paper.</dd></div>
             </dl>
           </div>
           <div class="demo">
@@ -142,7 +142,7 @@
             <dl class="pwrd">
               <div><dt>Problem</dt><dd>Real-time MRI shows the tongue and lips moving during speech, but the scanner is loud enough to bury the audio. Denoisers can make it sound cleaner, but do they keep the information that matters?</dd></div>
               <div><dt>What I did</dt><dd>Evaluated three off-the-shelf enhancement systems across five rtMRI corpora, covering audio quality, speech recognition, speaker and phone representations, and paralinguistic tasks. Released an open listening demo.</dd></div>
-              <div><dt>Result</dt><dd>No system wins everywhere: higher predicted quality did not reliably mean better speech recognition or a more faithful voice, so enhancement should be chosen per task. Accepted to the <em>Journal of the Acoustical Society of America</em> (JASA), Nov 2026 (<a href="https://arxiv.org/abs/2608.16125" target="_blank" rel="noopener">arXiv</a>).</dd></div>
+              <div><dt>Result</dt><dd>RE-USE lowered word error rate in 11 of 15 dataset-recognizer tests, but no system won on every measure: higher predicted quality did not reliably mean better speech recognition or a more faithful voice, so enhancement should be chosen per task. Accepted to the <em>Journal of the Acoustical Society of America</em> (JASA), Nov 2026 (<a href="https://arxiv.org/abs/2608.16125" target="_blank" rel="noopener">arXiv</a>).</dd></div>
             </dl>
           </div>
           <div class="demo">
@@ -173,18 +173,18 @@
         <p class="section-lead">Who uses the work, and what it improved.</p>
         <ul class="stat-grid">
           <li><span class="stat">28k+</span><span class="stat-label">all-time Hugging Face downloads of the TaigiSpeech dataset</span></li>
-          <li><span class="stat">3,000+</span><span class="stat-label">real Taiwanese utterances collected from 21 speakers</span></li>
-          <li><span class="stat">52</span><span class="stat-label">GitHub stars on EMO-SUPERB, an open emotion benchmark covering 6 datasets and 15 models</span></li>
-          <li><span class="stat">−20%</span><span class="stat-label">system complexity from unifying ASR and emotion recognition (Alexa internship)</span></li>
+          <li><span class="stat">3,000+</span><span class="stat-label">real Taiwanese utterances collected from 21 older adults</span></li>
+          <li><span class="stat">52</span><span class="stat-label">GitHub stars on EMO-SUPERB, an open emotion benchmark of 15 self-supervised models on 6 datasets</span></li>
+          <li><span class="stat">−20%</span><span class="stat-label">computation from sharing layers between ASR and emotion recognition, vs. two separate models (Alexa internship)</span></li>
           <li><span class="stat">8.85 pts</span><span class="stat-label">lower word error rate on emotional speech, in absolute percentage points (Alexa internship)</span></li>
-          <li><span class="stat">−30%</span><span class="stat-label">on-device emotion model footprint, same accuracy target (Realtek internship)</span></li>
+          <li><span class="stat">−30%</span><span class="stat-label">speech emotion recognition model size, for on-device inference (Realtek internship)</span></li>
         </ul>
         <p class="section-note">
           Industry:
           <strong>Amazon Alexa</strong>: emotion-aware spoken language understanding for assistant traffic, built on Whisper.
-          <strong>Realtek</strong>: streaming on-device emotion recognition and keyword spotting under FLOPs, MACs, and parameter budgets for consumer devices.
-          <strong>ITRI</strong>: Transformer/BERT pipelines for multi-party meeting summarization.
-          Academic footprint: 826 citations, h-index 16 (<a href="https://scholar.google.com/citations?user=_d7pcs4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>, Nov 2026).
+          <strong>Realtek</strong>: a streaming emotion recognition feature for monitors, and profiling of operation counts and parameter budgets for on-device emotion recognition and keyword spotting.
+          <strong>ITRI</strong>: a BERT-based system that summarizes transcripts of multi-speaker meetings.
+          Academic footprint: 865 citations, h-index 16 (<a href="https://scholar.google.com/citations?user=_d7pcs4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>, 18 Dec 2026).
           Figures as of Dec 2026.
         </p>
       </div>
@@ -194,6 +194,14 @@
       <div class="section-inner">
         <h2>What I want to build</h2>
         <ol class="direction-list">
+          <li>
+            <strong>Conversations that feel natural.</strong>
+            Full-duplex voice agents that time their turns, pauses, and brief acknowledgments to the emotional tone of a conversation and the relationship between speakers. This is my current work at NTU.
+          </li>
+          <li>
+            <strong>Music that responds to the listener.</strong>
+            A conversational music recommender that adapts to each listener’s emotional responses, with potential uses in music therapy.
+          </li>
           <li>
             <strong>Voice assistants that notice how you feel.</strong>
             An assistant should slow down when you are frustrated and escalate when you sound distressed. It needs emotion models that are small enough for the device and honest about uncertainty.
@@ -217,7 +225,8 @@
           I am a Postdoctoral Researcher at
           <a href="https://aicore.ntu.edu.tw/en/" target="_blank" rel="noopener">NTU AI-CoRE</a>,
           <a href="https://www.ntu.edu.tw/english/" target="_blank" rel="noopener">National Taiwan University</a>,
-          working with <a href="https://scholar.google.com/citations?user=DxLO11IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Hung-yi Lee</a>.
+          working with <a href="https://scholar.google.com/citations?user=DxLO11IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Hung-yi Lee</a> and Prof. Yi-Hsuan Yang
+          on full-duplex voice agents that adapt turn-taking, pauses, and brief acknowledgments to the emotional tone of a conversation and the relationship between speakers, and a conversational music recommender that adapts to each listener’s emotional responses.
           Before that, I was an NSTC Postdoctoral Fellow at
           <a href="https://sail.usc.edu/" target="_blank" rel="noopener">USC SAIL</a> with Prof. Shrikanth Narayanan,
           and an Applied Scientist Intern at Amazon Alexa.
@@ -306,7 +315,7 @@
           </li>
           <li>
             <time datetime="2026-07" class="news-date">2026.07</time>
-            Revising <em>VoxEmo</em>, a reproducibility toolkit for speech-LLM SER
+            Revising <em>VoxEmo</em>, now a benchmark of how well speech LLMs capture listener disagreement across 35 corpora in 15 languages
             (mentored;
             <a href="https://arxiv.org/abs/2603.08936" target="_blank" rel="noopener">arXiv</a>),
             now under review at IEEE Transactions on Affective Computing.
@@ -381,7 +390,7 @@
             <time datetime="2025" class="news-date">2025</time>
             Received the
             <a href="https://www.nstc.gov.tw/?l=en" target="_blank" rel="noopener">NSTC</a>
-            Postdoctoral Research Abroad Fellowship (2025–2026).
+            Postdoctoral Research Abroad Program fellowship (2025–2026).
           </li>
           <li>
             <time datetime="2024-12" class="news-date">2024.12</time>
@@ -409,7 +418,7 @@
           <a href="cv.html">CV</a>
           and
           <a href="https://scholar.google.com/citations?user=_d7pcs4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
-          (826 citations; h-index 16; i10-index 24, 12 Nov 2026).
+          (865 citations; h-index 16; i10-index 24, 18 Dec 2026).
           Name in <strong>bold</strong> indicates Huang-Cheng Chou.
         </p>
 
@@ -433,7 +442,7 @@
           <li>
             <span class="pub-title"><a href="https://doi.org/10.1109/TAFFC.2024.3411290" target="_blank" rel="noopener">Minority Views Matter: Evaluating Speech Emotion Classifiers with Human Subjective Annotations by an All-Inclusive Aggregation Rule</a></span>
             <span class="pub-authors"><strong>Huang-Cheng Chou</strong>, Lucas Goncalves, Seong-Gyun Leem, Ali N. Salman, Chi-Chun Lee, Carlos Busso</span>
-            <span class="pub-venue">IEEE Transactions on Affective Computing, 2024</span>
+            <span class="pub-venue">IEEE Transactions on Affective Computing, vol. 16, no. 1, pp. 41–55, 2025</span>
             <span class="pub-links"><a href="https://doi.org/10.1109/TAFFC.2024.3411290" target="_blank" rel="noopener">DOI</a></span>
           </li>
           <li>
@@ -444,6 +453,12 @@
               <a href="https://doi.org/10.1109/SLT61566.2024.10832296" target="_blank" rel="noopener">DOI</a>
               · <a href="https://emosuperb.github.io/" target="_blank" rel="noopener">Project</a>
             </span>
+          </li>
+          <li>
+            <span class="pub-title"><a href="https://doi.org/10.1109/APSIPAASC63619.2025.10848758" target="_blank" rel="noopener">Empower Typed Descriptions by Large Language Models for Speech Emotion Recognition</a></span>
+            <span class="pub-authors">Haibin Wu*, <strong>Huang-Cheng Chou</strong>*, Kai-Wei Chang, Lucas Goncalves, Jiawei Du, Jyh-Shing Roger Jang, Chi-Chun Lee, Hung-yi Lee</span>
+            <span class="pub-venue">APSIPA ASC 2024 (*equal contribution)</span>
+            <span class="pub-links"><a href="https://doi.org/10.1109/APSIPAASC63619.2025.10848758" target="_blank" rel="noopener">DOI</a></span>
           </li>
           <li>
             <span class="pub-title"><a href="https://doi.org/10.1109/SLT61566.2024.10832302" target="_blank" rel="noopener">Embracing Ambiguity And Subjectivity Using The All-Inclusive Aggregation Rule For Evaluating Multi-Label Speech Emotion Recognition Systems</a></span>
@@ -552,7 +567,7 @@
               · <a href="https://huangchengchou.com/Do-You-Hear-What-I-Mean/" target="_blank" rel="noopener">Listening page</a></span>
           </li>
           <li>
-            <span class="pub-title"><a href="https://arxiv.org/abs/2603.08936" target="_blank" rel="noopener">VoxEmo: A Reproducible Toolkit for Speech Emotion Recognition with Speech LLMs</a></span>
+            <span class="pub-title"><a href="https://arxiv.org/abs/2603.08936" target="_blank" rel="noopener">VoxEmo: Benchmarking Speech Emotion Recognition with Speech LLMs</a></span>
             <span class="pub-authors">Hezhao Zhang, <strong>Huang-Cheng Chou</strong> (mentored), Shrikanth Narayanan, Thomas Hain</span>
             <span class="pub-venue">IEEE Transactions on Affective Computing (under review)</span>
             <span class="pub-links"><a href="https://arxiv.org/abs/2603.08936" target="_blank" rel="noopener">arXiv</a></span>
@@ -572,7 +587,8 @@
             <div class="role">
               <div>
                 <strong><a href="https://aicore.ntu.edu.tw/en/" target="_blank" rel="noopener">Postdoctoral Researcher</a></strong>
-                <span><a href="https://aicore.ntu.edu.tw/en/" target="_blank" rel="noopener">AI Center of Research Excellence (NTU AI-CoRE)</a> · <a href="https://www.ntu.edu.tw/english/" target="_blank" rel="noopener">National Taiwan University</a>, Taiwan · Advisor: <a href="https://scholar.google.com/citations?user=DxLO11IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Hung-yi Lee</a></span>
+                <span><a href="https://aicore.ntu.edu.tw/en/" target="_blank" rel="noopener">AI Center of Research Excellence (NTU AI-CoRE)</a> · <a href="https://www.ntu.edu.tw/english/" target="_blank" rel="noopener">National Taiwan University</a>, Taiwan · Advisors: <a href="https://scholar.google.com/citations?user=DxLO11IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Hung-yi Lee</a> and Prof. Yi-Hsuan Yang</span>
+                <span class="outcome">Studying full-duplex voice agents that adapt turn-taking, pauses, and brief acknowledgments to the emotional tone of a conversation and the relationship between speakers, and a conversational music recommender that adapts to each listener’s emotional responses.</span>
               </div>
             </div>
           </li>
@@ -588,39 +604,40 @@
             </div>
           </li>
           <li>
-            <span class="when">2024 – 2025</span>
+            <span class="when">Sep 2024 – Oct 2025</span>
             <div class="role">
               <img class="org-logo org-logo--light" src="assets/logos/ntu_spml.png" alt="NTU SPML" width="80" height="80" />
               <div>
                 <strong><a href="https://labspotlight.ntu.edu.tw/labs/42" target="_blank" rel="noopener">Independent Researcher</a></strong>
                 <span>Collab. with <a href="https://labspotlight.ntu.edu.tw/labs/42" target="_blank" rel="noopener">NTU SPML Lab</a> (<a href="https://speech.ee.ntu.edu.tw/~hylee/index.php" target="_blank" rel="noopener">Prof. Hung-yi Lee</a>), independent research during substitute military service (no official NTU appointment)</span>
+                <span class="outcome">Led human evaluation of five TTS systems with 60,000+ listener ratings; helped define emotion labels for DeSTA2.5-Audio; co-developed a pseudo-labeling method that narrowed the gender gap in true positive rates by 28.8% on CREMA-D.</span>
               </div>
             </div>
           </li>
           <li>
-            <span class="when">2024</span>
+            <span class="when">Jun – Sep 2024</span>
             <div class="role">
               <img class="org-logo org-logo--light" src="assets/logos/realtek.png" alt="Realtek" width="80" height="80" />
               <div>
-                <strong><a href="https://www.realtek.com/" target="_blank" rel="noopener">Applied ML / DSP Intern</a></strong>
+                <strong><a href="https://www.realtek.com/" target="_blank" rel="noopener">Applied ML / DSP Engineer Intern</a></strong>
                 <span><a href="https://www.realtek.com/" target="_blank" rel="noopener">Realtek</a> · Emerging Tech / Advanced DSP</span>
-                <span class="outcome">Streaming on-device emotion recognition and keyword spotting; emotion model footprint cut by about 30% at the same accuracy target.</span>
+                <span class="outcome">Reduced speech emotion recognition model size by 30% for on-device inference; built a streaming emotion recognition feature for monitors; profiled compute and parameter budgets for emotion recognition and keyword spotting.</span>
               </div>
             </div>
           </li>
           <li>
-            <span class="when">2023</span>
+            <span class="when">Aug – Nov 2023</span>
             <div class="role">
               <img class="org-logo org-logo--light" src="assets/logos/amazon_alexa.png" alt="Amazon Alexa" width="80" height="80" />
               <div>
                 <strong><a href="https://www.amazon.science/" target="_blank" rel="noopener">Applied Scientist Intern</a></strong>
-                <span><a href="https://www.amazon.science/" target="_blank" rel="noopener">Amazon Alexa</a> · Speech / ASR · Pittsburgh, PA</span>
-                <span class="outcome">Unified ASR and emotion recognition in one shared-layer Whisper model (about 20% less system complexity); reduced WER on emotional speech by 8.85 percentage points.</span>
+                <span><a href="https://www.amazon.science/" target="_blank" rel="noopener">Amazon Alexa</a> · Alexa Speech · Pittsburgh, PA</span>
+                <span class="outcome">Combined ASR and multi-label emotion recognition in one model (sharing layers cut computation by 20% vs. two separate models); a two-stage fine-tuning schedule reduced Whisper’s word error rate on emotional speech by 8.85 percentage points.</span>
               </div>
             </div>
           </li>
           <li>
-            <span class="when">2021.08 – 2022.09</span>
+            <span class="when">Aug 2021 – Sep 2022</span>
             <div class="role">
               <img class="org-logo org-logo--light" src="assets/logos/msp.png" alt="MSP Lab" width="80" height="80" />
               <div>
@@ -640,18 +657,18 @@
             </div>
           </li>
           <li>
-            <span class="when">2018 – 2019</span>
+            <span class="when">Dec 2018 – Dec 2019</span>
             <div class="role">
               <img class="org-logo org-logo--light" src="assets/logos/itri.png" alt="ITRI" width="80" height="80" />
               <div>
                 <strong><a href="https://www.itri.org.tw/" target="_blank" rel="noopener">Research Assistant</a></strong>
                 <span>ITRI · automatic meeting summarization</span>
-                <span class="outcome">Built Transformer/BERT pipelines for multi-party spoken meeting summarization.</span>
+                <span class="outcome">Designed a BERT-based system to summarize transcripts of meetings with multiple speakers.</span>
               </div>
             </div>
           </li>
           <li>
-            <span class="when">2015.07 – 2015.09</span>
+            <span class="when">Jul – Sep 2015</span>
             <div class="role">
               <img class="org-logo org-logo--light" src="assets/logos/itri.png" alt="ITRI" width="80" height="80" />
               <div>
@@ -686,7 +703,7 @@
         </ul>
         <h3 class="pubs-subhead">Selected awards</h3>
         <ul class="award-list">
-          <li><strong><a href="https://www.nstc.gov.tw/?l=en" target="_blank" rel="noopener">NSTC</a> Postdoctoral Research Abroad Fellowship</strong> — 2025–2026</li>
+          <li><strong><a href="https://www.nstc.gov.tw/?l=en" target="_blank" rel="noopener">NSTC</a> Postdoctoral Research Abroad Program</strong> (fellowship) — 2025–2026</li>
           <li><strong><a href="https://www.aclclp.org.tw/" target="_blank" rel="noopener">ACLCLP</a> Doctoral Dissertation Award</strong> — Honorable Mention (2024)</li>
           <li><strong>Merry Electronics Electroacoustics Thesis Award</strong> — Silver (2025), Bronze (2021)</li>
           <li><strong>APSIPA ASC Best Regular Paper Award</strong> — 2019 (<a href="https://doi.org/10.1109/APSIPAASC47483.2019.9023050" target="_blank" rel="noopener">conversational deception detection</a>)</li>
@@ -716,7 +733,7 @@
         </p>
         <div class="socials">
           <a href="cv.html">CV</a>
-          <a href="assets/Huang-Cheng_Chou_CV.pdf" download="Huang-Cheng_Chou_CV.pdf">PDF</a>
+          <a href="assets/Huang-Cheng_Chou_CV.pdf" download="Huang-Cheng_Chou_CV.pdf">Résumé (PDF)</a>
           <a href="https://github.com/ag027592" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.linkedin.com/in/huangchengchou/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://scholar.google.com/citations?user=_d7pcs4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
