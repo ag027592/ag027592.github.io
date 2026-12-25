@@ -6,10 +6,10 @@ const state=txt=>$('state').textContent=txt;
 const notice=txt=>{$('notice').hidden=!txt;$('notice').textContent=txt||''};
 function badge(s,on=false){$('status').textContent=s;$('status').classList.toggle('on',on)}
 function led(s,on=false){$('live').textContent=s;$('live').classList.toggle('on',on)}
-let sock=null,ready=null,connected=false,frameUrl=null,pending='',busy=false,run=0;
+let sock=null,ready=null,connected=false,frameUrl=null,pending=null,busy=false,run=0;
 let context,stream,node,source,output,speaking=false,pausedUntil=0,volume=0,readAloud=true,replaying=false,playSeq=0;
 let captureBusy=false,speech=[],pre=[],heard=false,quiet=0,loud=0,noise=.002;
-let finishPlayback=null;
+let finishPlayback=null,dropAudio=false;
 function meter(){
  const ctx=$('level').getContext('2d');ctx.clearRect(0,0,188,68);
  for(let i=0;i<21;i++){
@@ -24,12 +24,13 @@ function controls(){
   $('start').classList.toggle('active',Boolean(stream));
   $('start').disabled=captureBusy;
   $('end').hidden=!sock;
+  document.querySelectorAll('[data-cue]').forEach(b=>b.disabled=busy);
   $('replay').hidden=Boolean(sock);
   $('replay').textContent=replaying?'停止示範':'看操作示範';
   $('send').disabled=busy;
   document.querySelectorAll('.chips button').forEach(b=>b.disabled=busy);
 }
-function sayStatus(){if(!busy&&!replaying)state(speaking?'正在朗讀':stream?states.ready:states.off)}
+function sayStatus(){if(!busy&&!replaying)state(speaking&&stream?'朗讀中，可插話':speaking?'正在朗讀':stream?states.ready:states.off)}
 function unlock(){
   context??=new (window.AudioContext||window.webkitAudioContext)();
   if(context.state==='suspended')context.resume().catch(()=>{});
@@ -84,10 +85,10 @@ function stopMic(){
  if(node){node.port.onmessage=null;node.disconnect();node=null}
  if(source){source.disconnect();source=null}
  if(stream)stream.getTracks().forEach(t=>t.stop());
- stream=null;resetInput();controls();sayStatus();
+ stream=null;pending=null;dropAudio=false;resetInput();controls();sayStatus();
 }
 function leave(reason=''){
- run++;pending='';busy=false;connected=false;ready=null;replaying=false;
+ run++;pending=null;busy=false;connected=false;ready=null;replaying=false;
  if(sock){const s=sock;sock=null;s.close()}
  silence();stopMic();controls();state(states.off);
  showPic('media/desktop.jpg');led('桌面預覽');badge('可重新開始');notice(reason);
@@ -95,16 +96,31 @@ function leave(reason=''){
 async function receive(ev){
  if(ev.data instanceof Blob){showPic(URL.createObjectURL(ev.data));return}
  const msg=JSON.parse(ev.data);
+ if(msg.type==='playlist'){updateSongs(msg.music);return}
  if(msg.type==='heard'){
-    log(true,msg.text,msg.label+' · '+msg.ms+' ms');state('準備回覆…');
+    log(true,msg.text,msg.label+(msg.ms?' · '+msg.ms+' ms':''));state('準備回覆…');
  }else if(msg.type==='reply'){
-    busy=false;controls();resetInput();
+    busy=false;controls();
     const clip=msg.audio?Uint8Array.from(atob(msg.audio),v=>v.charCodeAt(0)).buffer:null;
     log(false,msg.text,'SKY Drive',clip);
-    if(msg.kind==='stop')stopMic();
+    if(msg.kind==='music'){
+      if(music.picks.length&&msg.text.includes('三首予你')){
+        const cards=part('div','shortlist','');
+        music.picks.forEach((id,i)=>{
+          const song=tracks.get(id);
+          if(song)cards.append(part('span','',(i+1)+' · '+song.title));
+        });
+        $('turns').lastElementChild.append(cards);
+      }
+      const view=part('button','','查看曲目與清單 ↓');view.className='musicAction';
+      view.onclick=goSongs;$('turns').lastElementChild.append(view);$('turns').scrollTop=$('turns').scrollHeight;
+    }
+    if(msg.kind==='stop'){stopMic();dropAudio=false;}
+    if(pending){const queued=pending;pending=null;send(queued);return}
+    if(dropAudio||heard){dropAudio=false;if(!heard)sayStatus();return}
     if(clip&&readAloud)await play(clip);
     sayStatus();
- }else if(msg.type==='error'){busy=false;resetInput();notice(msg.message);controls();sayStatus()}
+ }else if(msg.type==='error'){busy=false;notice(msg.message);controls();if(pending){const q=pending;pending=null;send(q)}else{dropAudio=false;resetInput();sayStatus()}}
  else if(msg.type==='ended')leave(msg.message);
 }
 function connect(){
@@ -118,6 +134,7 @@ function connect(){
       if(sock!==s)return;
       if(typeof e.data==='string'&&JSON.parse(e.data).type==='ready'){
         clearTimeout(clock);connected=true;led('即時桌面',true);badge('A100 已連線',true);
+        if(music.saved.length)s.send('!resume:'+music.saved.join(','));
         controls();sayStatus();resolve();return;
       }
       receive(e);
@@ -131,7 +148,9 @@ function connect(){
  controls();return ready;
 }
 function send(packet){
- if(!connected||busy||sock?.readyState!==WebSocket.OPEN)return;
+ if(!connected||sock?.readyState!==WebSocket.OPEN)return;
+ if(busy){pending=packet;resetInput();state('等候上一句完成');return}
+ dropAudio=false;
  silence();busy=true;notice('');state(states.busy);controls();resetInput();sock.send(packet);
 }
 async function useText(text){
@@ -153,21 +172,26 @@ function resample(chunks){
  return out.buffer;
 }
 function vad(chunk){
- if(!stream||!connected||busy||speaking||performance.now()<pausedUntil){resetInput();return}
+ if(!stream||!connected||(!heard&&performance.now()<pausedUntil)){resetInput();return}
  let sum=0;for(const n of chunk)sum+=n*n;
  const val=Math.sqrt(sum/chunk.length);
  volume=Math.max(val,volume*.75);
  const step=1000*chunk.length/context.sampleRate;
- const above=val>Math.max(.009,Math.min(.040,noise*3.1));
+ const during=speaking&&!heard;
+ const above=val>Math.max(during ? .022 : .008,Math.min(during ? .058 : .038,noise*(during?4.3:3.1)));
  if(!heard){
    pre.push(chunk);if(pre.length>Math.ceil(255/step))pre.shift();
-   if(!above)noise=.97*noise+.03*val;
+   if(!above&&!during)noise=.97*noise+.03*val;
    loud=above?loud+step:Math.max(0,loud-2*step);
-   if(loud>=63){speech=pre;pre=[];heard=true;state('咧聽你講…')}
+   if(loud>=(during?145:65)){
+     if(speaking){silence();pausedUntil=0}
+     if(busy)dropAudio=true;
+     speech=pre;pre=[];heard=true;state(during?'已停止朗讀，咧聽你講':'咧聽你講…')
+   }
  }else{
    speech.push(chunk);quiet=above?0:quiet+step;if(above)loud+=step;
    if(quiet>415||speech.length*step>11150){
-     if(loud>=138)send(resample(speech));else{resetInput();sayStatus()}
+     if(loud>=138)send(resample(speech));else{dropAudio=false;resetInput();sayStatus()}
    }
  }
 }
@@ -220,3 +244,64 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)sto
 window.addEventListener('pagehide',()=>leave());
 fetch('https://'+host+'/v1/health',{signal:AbortSignal.timeout(6000)}).then(r=>r.json()).then(d=>{if(!sock)badge(d.available?'A100 線上':'桌面使用中',d.available)}).catch(()=>{if(!sock)badge('可看預錄示範')});
 controls();
+
+const tracks=new Map();
+function recalled(){
+ try{return JSON.parse(sessionStorage.getItem('sky-songs')||'[]').filter(v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{11}$/.test(v)).slice(0,18)}catch{return []}
+}
+let music={saved:recalled(),picks:[],selected:0};
+function goSongs(){$('songs').scrollIntoView({behavior:'smooth',block:'start'})}
+$('jump').onclick=goSongs;
+function updateSongs(data){
+ music=data;
+ try{sessionStorage.setItem('sky-songs',JSON.stringify(data.saved))}catch{}
+ render();
+}
+function trackLink(song){
+ const a=part('a','',song.title+' ↗');
+ a.href='https://www.youtube.com/watch?v='+song.id;
+ a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function render(){
+ for(const list of ['saved','picks']){
+   const saved=list==='saved';
+   const target=$(list);target.replaceChildren();
+   if(!music[list].length){
+     target.append(part('p','placeholder',saved?'加入曲目後，會依照選取順序排列。':'講一句想聽的音樂，或點選上方風格。'));
+   }
+   music[list].forEach((id,i)=>{
+      const song=tracks.get(id);if(!song)return;
+      const row=part('div','track'+(!saved&&music.selected===i?' current':''),'');
+      const part1=part('div','','');
+      part1.append(trackLink(song),part('small','',song.channel));
+      const existed=music.saved.includes(id);
+      const act=part('button','',saved?'移除':existed?'已加入':'加入 ＋');
+      act.disabled=!saved&&existed;
+      act.onclick=()=>useText(saved?'移除清單第'+(i+1)+'首':'加入第'+(i+1)+'首');
+      row.append(part('span','',String(i+1).padStart(2,'0')),part1,act);
+      target.append(row);
+   });
+ }
+ $('count').textContent=music.saved.length;$('miniCount').textContent=music.saved.length;
+ $('export').hidden=!music.saved.length;
+ $('allSongs').hidden=!music.picks.length;
+ $('group').textContent=music.picks.length?music.group+' · 3 首':tracks.size+' 首精選曲目';
+}
+$('export').onclick=()=>{
+  const doc=document.implementation.createHTMLDocument('SKY Drive · 我的 YouTube 播放清單');
+  const meta=doc.createElement('meta');meta.setAttribute('charset','utf-8');doc.head.prepend(meta);
+  const style=doc.createElement('style');style.textContent='body{max-width:720px;margin:6% auto;padding:15px;font:17px/1.9 system-ui;color:#173c3e}a{color:#086655}li{margin:14px 0}';
+  const list=doc.createElement('ol');
+  for(const id of music.saved){
+    const song=tracks.get(id);if(!song)continue;
+    const li=doc.createElement('li');li.append(trackLink(song),doc.createTextNode(' · '+song.channel));list.append(li);
+  }
+  doc.body.append(part('h1','','SKY Drive · 我的 YouTube 播放清單'),list);
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.documentElement.outerHTML.replace('</head>',style.outerHTML+'</head>')],{type:'text/html;charset=utf-8'}));
+  link.download='SKY-Drive-playlist.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000);
+};
+document.querySelectorAll('[data-cue]').forEach(b=>b.onclick=()=>useText(b.dataset.cue));
+fetch('catalog.json?v=2').then(r=>r.json()).then(items=>{
+  for(const t of items)if(/^[A-Za-z0-9_-]{11}$/.test(t.id))tracks.set(t.id,t);
+  render();
+}).catch(()=>{$('group').textContent='曲目暫時無法載入'});
