@@ -1,79 +1,21 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="直接講台灣台語，遠端操作一台獨立的 Linux 桌面。語音辨識、畫面理解與台語回覆的即時研究展示。">
-<meta property="og:title" content="SKY Drive · 用台語操作遠端電腦">
-<meta property="og:image" content="https://huangchengchou.com/sky-drive/media/desktop.jpg">
-<meta property="og:url" content="https://huangchengchou.com/sky-drive/">
+<meta name="description" content="SKY Drive 台語語音桌面。允許麥克風後，直接講台語控制遠端電腦。">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://music-recommendation.ele260036.projects.jetstream-cloud.org wss://music-recommendation.ele260036.projects.jetstream-cloud.org; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; script-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://music-recommendation.ele260036.projects.jetstream-cloud.org wss://music-recommendation.ele260036.projects.jetstream-cloud.org; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; script-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://huangchengchou.com/sky-drive/"><link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="demo.css?v=2"><script src="demo.js?v=2" defer></script>
-<title>SKY Drive · 台語遠端桌面｜Huang-Cheng Chou</title>
-</head><body>
-<header><div class="logo"><img src="mark.svg" alt="" width="41" height="41"><strong>SKY Drive</strong></div>
-<span class="label">研究展示</span><button id="jump" aria-controls="songs">音樂清單 <span id="miniCount">0</span></button>
-<a href="/">Huang-Cheng Chou <span aria-hidden="true">↗</span></a></header>
-<main>
-<div class="intro">
-<div><h1>用台語操作遠端電腦</h1>
-<p>開始後直接講話，講完一句就會自動執行。試講「拍開計算機」或「推薦三首台灣民謠」。</p></div>
-<span class="status" id="status" role="status">檢查連線中</span>
-</div>
-<div class="layout">
-<div class="stage">
-<div class="monitor" id="monitor">
-<div class="bar"><span class="led" id="live">桌面預覽</span><span class="hardware">Linux　/　NVIDIA A100</span>
-<button id="expand" title="放大桌面" aria-label="放大桌面"><svg viewBox="0 0 24 24"><path d="M3 8V3H8M16 3h5v5M3 16v5h5m8 0h5v-5"/></svg></button></div>
-<img alt="SKY Drive 遠端 Linux 桌面" id="screen" width="1152" height="720" src="media/desktop.jpg">
-</div>
-<div class="controls"><button id="start" class="primary"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="14" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg><span id="startText">開始講台語</span></button>
-<div class="signal"><canvas id="level" width="188" height="68" aria-hidden="true"></canvas><span id="state" role="status">麥克風尚未開啟</span></div>
-<button class="secondary" id="replay">看操作示範</button>
-<button class="secondary" id="end" hidden>結束</button></div>
-<div id="notice" role="alert" hidden></div>
-<p class="privacy">首次使用請允許麥克風。只有開啟後才會送出語音，展示程式不留存錄音。請勿提供個資或機密。<span>朗讀中可以插話，說「結束」可停止連線。</span></p>
-</div>
-<aside>
-<section class="conversation">
-<div class="head"><h2>即時對話</h2><button id="sound" aria-pressed="true">朗讀已開</button></div>
-<div id="turns" role="log" aria-live="polite">
-<div class="welcome" id="welcome"><div class="eyebrow">Lí hó!</div><h3>欲叫我鬥啥物？</h3>
-<p>每位訪客都有獨立的 Linux 桌面。你也可以點選下方指令，直接試用。</p></div></div>
-<form id="form"><input id="typed" type="text" aria-label="輸入文字指令" placeholder="輸入指令或問題…" maxlength="120" autocomplete="off"><button aria-label="送出" type="submit" id="send"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></form></section>
-<section class="commands"><div class="head"><h2>試講這幾句</h2><button id="all">更多指令 ＋</button></div>
-<div class="chips">
-<button>拍開計算機</button><button>二加三</button>
-<button>拍開簡報</button><button>下一頁</button>
-<button>推薦三首音樂</button><button>加入第二首</button>
-<button>這个畫面有啥物</button><button>轉去桌面</button>
-</div>
+<link rel="stylesheet" href="demo.css?v=31"><script src="demo.js?v=31" defer></script>
+<title>SKY Drive｜台語桌面</title></head>
+<body><main>
+<img id="screen" hidden alt="即時遠端 Ubuntu 桌面">
+<section id="entrance" aria-live="polite">
+<div class="signal"><i></i><i></i><i></i><i></i><i></i></div>
+<h1>SKY Drive</h1>
+<p id="message">請允許麥克風，隨後直接講台語。</p>
+<small id="hint">語音會傳到研究主機處理。請勿說出密碼或個人資料。<br>說「結束」即可關閉收音與桌面。</small>
+<button id="retry" hidden>開始</button>
 </section>
-</aside>
-</div>
-<section id="songs" aria-label="音樂推薦">
-<div class="musicTop"><div><div class="musicLabel">YouTube</div><h2>用台語選歌</h2></div><span id="group">18 首精選曲目</span></div>
-<p>先說「我欲聽台灣民謠」，再接著說「換一批」、「加入第二首」或「全部加入清單」。</p>
-<div class="tags" id="styles"><button data-cue="我欲聽台灣民謠">台灣民謠</button><button data-cue="我欲聽輕鬆的音樂">放鬆</button><button data-cue="讀冊的音樂">專注</button><button data-cue="我欲聽鋼琴">鋼琴</button><button data-cue="我欲聽有精神的音樂">提神</button><button data-cue="換一批">換一批 ↻</button></div>
-<div class="musicGrid">
-<div class="listPanel"><div class="head"><h3>這輪推薦</h3><button data-cue="全部加入清單" id="allSongs" hidden>全部加入 ＋</button></div><div id="picks" aria-live="polite"></div></div>
-<div class="listPanel"><div class="head"><h3>我的播放清單 · <span id="count">0</span></h3><button id="export" hidden>匯出清單 ↓</button></div><div id="saved"></div></div>
-</div>
-<p class="musicNote">點曲名可到 YouTube 聆聽。清單保留在這個瀏覽器分頁，可匯出成含連結的網頁檔。無需登入，不會變更 YouTube 帳號。</p></section>
-<footer><span>SKY Drive &nbsp;·&nbsp; 台灣台語語音互動研究</span><button id="about">技術與使用說明 ↗</button></footer>
-</main>
-<dialog id="help"><form method="dialog"><button>關閉 ×</button></form><h2>台語語音指令</h2>
-<p>講完一句稍停一下，下一句可以接續同一個話題。朗讀中插話可打斷回覆。若喇叭回音明顯，建議戴耳機。</p>
-<dl>
-<dt>操作程式</dt><dd>拍開計算機、拍開時鐘、拍開記事本、拍開目睭。開啟計算機後可以講「二加三」。</dd>
-<dt>移動與關閉</dt><dd>移去倒爿、移去正爿、共伊關起來。說「轉去桌面」會關閉這次展示中的程式。</dd>
-<dt>播放簡報</dt><dd>拍開簡報、下一頁、頂一頁。</dd>
-<dt>音樂推薦與清單</dt><dd>我欲聽台灣民謠、換一批、加入第二首、這馬有幾首、移除清單第一首。</dd><dt>接續對話</dt><dd>可以接續追問，也能說「閣一擺」請電腦再講一次。</dd><dt>問畫面</dt><dd>這个畫面有啥物？模型只看你的展示桌面，無法讀取你的裝置。</dd>
-<dt>結束</dt><dd>說「結束」或按結束按鈕。離開分頁會停止麥克風收音。</dd>
-</dl></dialog>
-<dialog id="details"><form method="dialog"><button>關閉 ×</button></form><h2>技術與使用說明</h2>
-<p>此頁連到 Jetstream2 上的獨立 X11 桌面。支援的語音指令會直接操作該桌面上的應用程式。訪客無法操作研究者的私人桌面或任意執行系統命令。</p>
-<p>瀏覽器在偵測到說話後，透過加密連線將短句送往研究主機。每句最長約 11 秒。模擬全雙工模式會在朗讀期間偵測插話，先停止朗讀，再辨識新的句子。各桌面只記住本次對話最近六輪，音樂偏好與所選曲目另行記錄在當次工作階段。網路、口音和背景聲音都會影響速度與準確度。</p>
-<p>語音辨識使用 <a href="https://huggingface.co/thomas0104/whisper-large-v2-nan-tw-only-char">台語漢字 Whisper</a> 和 <a href="https://huggingface.co/gacky1601/whisper-small-taiwanese-asr-v2">台語音節 Whisper</a>。問答與畫面理解採用 Gemma 4 E4B，兩者使用 NVIDIA A100，台語合成由 CPU 執行 <a href="https://huggingface.co/Ryanjelly/gua-hang-taigi-tts">Ryan Jelinek 的 Guā-hâng</a>，聲學模型採用意傳科技媠聲語料，<a href="https://huggingface.co/Ryanjelly/gua-hang-taigi-tts/blob/main/LICENCES.md">權重採 CC BY-SA 4.0</a>。</p>
-<p>音樂依情境與上一輪選擇，在 18 首已核對 YouTube 中繼資料的曲目中推薦。只有點選連結才會前往 YouTube。此頁只供研究試用。請勿傳送個人、敏感或依法受保護的資料。閒置約四分半或使用滿 20 分鐘會釋放桌面。若研究主機休眠，可選「看操作示範」播放預錄的實測片段。</p></dialog>
-</body></html>
+<aside id="live" hidden aria-label="麥克風已開啟"><span></span><span></span><span></span><span></span></aside>
+<output id="caption" hidden aria-live="polite"></output>
+</main></body></html>
